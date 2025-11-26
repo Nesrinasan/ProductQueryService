@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: ProductQueryService
+  data:
+    mongodb:
+      host: localhost
+      port: 27017
+      database: product_read_db
+      username: user
+      password: password
+      authentication-database: admin
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: product-query-service-group
+      auto-offset-reset: latest
+      enable-auto-commit: false
+
+server:
+  port: 8081
