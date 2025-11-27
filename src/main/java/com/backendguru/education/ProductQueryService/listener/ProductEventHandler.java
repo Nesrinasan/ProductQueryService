@@ -7,6 +7,7 @@ import com.backendguru.education.ProductQueryService.service.ProductQueryService
 import com.mongodb.MongoCommandException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.dao.DataAccessResourceFailureException;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.kafka.annotation.RetryableTopic;
 import org.springframework.kafka.support.Acknowledgment;
@@ -25,6 +26,12 @@ public class ProductEventHandler {
         this.queryService = queryService;
     }
 
+
+    @RetryableTopic(
+            attempts = "3",
+            backoff = @Backoff(delay = 3000, multiplier = 3),
+            include = {DataAccessResourceFailureException.class}
+    )
     @KafkaListener(
             topics = "product_created_event",
             groupId = "${spring.kafka.consumer.group-id}",
@@ -32,26 +39,26 @@ public class ProductEventHandler {
     )
     public void handleProductCreatedEvent(ProductCreatedEvent event, Acknowledgment acknowledgment) {
 
-        log.info("Kafka'dan ProductCreatedEvent alındı: Ürün ID={}", event.getId());
 
         ProductReadModel readModel = new ProductReadModel(
-                event.getId(),
                 event.getName(),
                 event.getDescription(),
-                event.getPrice()
+                event.getPrice(),
+                event.getCategory(),
+                event.getProductId()
         );
 
         try {
             createQuery(readModel);
             log.info("Ürün Read Model (MongoDB) başarıyla güncellendi: {}", readModel.getId());
             acknowledgment.acknowledge();
-        }catch (IllegalArgumentException e) {
+        } catch (IllegalArgumentException e) {
             log.error("Ez ve Geç: Ürün fiyatı negatif.", e);
             acknowledgment.acknowledge();
 
-        }  catch (Exception e) {
-            log.error("Beklenmedik bir hata oluştu.", e);
-            throw new RuntimeException(e);
+        } catch (Exception e){
+            log.error("Genel bir hata oluştu.", e);
+
         }
     }
 
@@ -65,7 +72,7 @@ public class ProductEventHandler {
             throw new IllegalArgumentException("Ürün fiyatı negatif olamaz.");
         }
 
-        if (readModel.getCategory().equals("Elektronik")) {
+            if (readModel.getCategory().equals("Elektronik")) {
             throw new ProductException("Elektronik categorysinde ürün update'i bu kanaldan yapılamaz");
 
         }

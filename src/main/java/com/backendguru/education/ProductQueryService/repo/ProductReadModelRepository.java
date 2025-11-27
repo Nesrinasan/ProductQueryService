@@ -6,7 +6,5 @@ import java.util.List;
 
 public interface ProductReadModelRepository extends MongoRepository<ProductReadModel, String> {
 
-    // Spring Data MongoDB, bu metot imzasına göre otomatik olarak sorgu oluşturur
-    List<ProductReadModel> findByNameContainingIgnoreCase(String name);
-
+        ProductReadModel findByProductId(String productId);
 }

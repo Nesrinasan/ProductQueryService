@@ -15,12 +15,15 @@ public class ProductReadModel {
     private String description;
     private Float price;
 
+    private String productId;
+
     public ProductReadModel() {}
-    public ProductReadModel(String id, String name, String description, Float price) {
-        this.id = id;
+    public ProductReadModel( String name, String description, Float price, String category,String productId) {
         this.name = name;
         this.description = description;
         this.price = price;
+        this.category=category;
+        this.productId = productId;
     }
 
     public String getId() {
@@ -57,6 +60,14 @@ public class ProductReadModel {
 
     public String getCategory() {
         return category;
+    }
+
+    public String getProductId() {
+        return productId;
+    }
+
+    public void setProductId(String productId) {
+        this.productId = productId;
     }
 
     public void setCategory(String category) {

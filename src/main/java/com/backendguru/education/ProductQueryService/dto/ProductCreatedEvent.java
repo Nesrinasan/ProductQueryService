@@ -1,22 +1,16 @@
 package com.backendguru.education.ProductQueryService.dto;
 import java.time.Instant;
 public class ProductCreatedEvent {
-    private String id;
     private String name;
     private String description;
     private Float price;
     private Instant createdAt;
+    private String category;
+
+    private String productId;
 
     // --- Getter ve Setter Metotları (Zorunlu) ---
     // Spring Kafka'nın JSON Deserializer'ı için zorunludur.
-
-    public String getId() {
-        return id;
-    }
-
-    public void setId(String id) {
-        this.id = id;
-    }
 
     public String getName() {
         return name;
@@ -50,19 +44,29 @@ public class ProductCreatedEvent {
         this.createdAt = createdAt;
     }
 
+    public String getCategory() {
+        return category;
+    }
 
-    // Diğer tüm alanlar için de Getter/Setter metotları eklenmelidir.
-    // ...
+    public void setCategory(String category) {
+        this.category = category;
+    }
 
-    // Default Constructor (JSON Deserialization için zorunlu)
-    public ProductCreatedEvent() {}
+    public String getProductId() {
+        return productId;
+    }
+
+    public void setProductId(String productId) {
+        this.productId = productId;
+    }
 
     // Tüm argümanlı constructor (Testler ve Üretim için faydalı)
-    public ProductCreatedEvent(String id, String name, String description, Float price, int stockQuantity, Instant createdAt) {
-        this.id = id;
+    public ProductCreatedEvent( String name, String description, Float price, int stockQuantity, Instant createdAt, String category, String productId) {
         this.name = name;
         this.description = description;
         this.price = price;
         this.createdAt = createdAt;
+        this.category = category;
+        this.productId = productId;
     }
 }

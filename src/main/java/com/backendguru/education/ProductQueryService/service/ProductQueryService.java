@@ -1,5 +1,6 @@
 package com.backendguru.education.ProductQueryService.service;
 
+import com.backendguru.education.ProductQueryService.dto.ProductUpdatedEvent;
 import com.backendguru.education.ProductQueryService.model.ProductReadModel;
 import com.backendguru.education.ProductQueryService.repo.ProductReadModelRepository;
 import org.modelmapper.ModelMapper;
@@ -22,5 +23,14 @@ public class ProductQueryService {
         // MongoDB'de save metodu, aynı ID ile çağrılırsa günceller, yoksa yaratır.
         return repository.save(product);
     }
+
+    public void updateProduct(ProductUpdatedEvent productUpdatedEvent) {
+        String productId = productUpdatedEvent.getProductId();
+        ProductReadModel productReadModel = repository.findByProductId(productId);
+        productReadModel.setName(productUpdatedEvent.getName());
+        repository.save(productReadModel);
+
+    }
+
 
 }
