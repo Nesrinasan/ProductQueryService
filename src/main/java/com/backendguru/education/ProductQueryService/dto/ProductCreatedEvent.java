@@ -9,8 +9,6 @@ public class ProductCreatedEvent {
 
     private String productId;
 
-    // --- Getter ve Setter Metotları (Zorunlu) ---
-    // Spring Kafka'nın JSON Deserializer'ı için zorunludur.
 
     public String getName() {
         return name;
@@ -60,8 +58,11 @@ public class ProductCreatedEvent {
         this.productId = productId;
     }
 
-    // Tüm argümanlı constructor (Testler ve Üretim için faydalı)
-    public ProductCreatedEvent( String name, String description, Float price, int stockQuantity, Instant createdAt, String category, String productId) {
+    public ProductCreatedEvent(){
+
+    }
+
+    public ProductCreatedEvent(String name, String description, Float price, Instant createdAt, String category, String productId) {
         this.name = name;
         this.description = description;
         this.price = price;

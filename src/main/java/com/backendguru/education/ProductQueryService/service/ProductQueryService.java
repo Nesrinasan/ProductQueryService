@@ -26,9 +26,12 @@ public class ProductQueryService {
 
     public void updateProduct(ProductUpdatedEvent productUpdatedEvent) {
         String productId = productUpdatedEvent.getProductId();
-        ProductReadModel productReadModel = repository.findByProductId(productId);
-        productReadModel.setName(productUpdatedEvent.getName());
-        repository.save(productReadModel);
+        Optional<ProductReadModel> byProductId = repository.findByProductId(productId);
+        if(byProductId.isPresent()){
+            ProductReadModel productReadModel = byProductId.get();
+            productReadModel.setName(productUpdatedEvent.getName());
+            repository.save(productReadModel);
+        }
 
     }
 

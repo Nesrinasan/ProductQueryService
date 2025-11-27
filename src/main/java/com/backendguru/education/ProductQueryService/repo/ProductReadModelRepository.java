@@ -3,8 +3,9 @@ import com.backendguru.education.ProductQueryService.model.ProductReadModel;
 import org.springframework.data.mongodb.repository.MongoRepository;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface ProductReadModelRepository extends MongoRepository<ProductReadModel, String> {
 
-        ProductReadModel findByProductId(String productId);
+        Optional<ProductReadModel> findByProductId(String productId);
 }
